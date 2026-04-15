@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Главная</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #1e1e1e;
+    overflow-x: hidden;
+    background: #f5f1ea;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url('https://i.pinimg.com/originals/a0/24/69/a0246953ee20f960c3db9704f781b9ad.png') center/cover no-repeat;
+    opacity: 0.28;
+    filter: contrast(1.2) brightness(0.95);
+    z-index: -3;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at top left, rgba(197,164,109,0.15), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(197,164,109,0.1), transparent 30%),
+        radial-gradient(circle, rgba(0,0,0,0) 40%, rgba(0,0,0,0.35));
+    z-index: -2;
+}
+
+.nav-glow {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(197,164,109,0.9), transparent);
+    z-index: 20;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    padding: 22px;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(197,164,109,0.15);
+}
+
+nav a {
+    text-decoration: none;
+    color: #222;
+    position: relative;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+nav a::after {
+    content: "";
+    width: 0;
+    height: 2px;
+    background: #c5a46d;
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    transition: 0.35s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 80px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 1000px;
+}
+
+.hero-tag {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid rgba(197,164,109,0.4);
+    border-radius: 50px;
+    background: rgba(255,255,255,0.5);
+    backdrop-filter: blur(10px);
+    color: #7a6240;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    line-height: 1.05;
+    margin-bottom: 30px;
+}
+
+.hero h1 span {
+    color: #c5a46d;
+    font-style: italic;
+}
+
+.hero-text {
+    max-width: 780px;
+    margin: 0 auto;
+    font-size: 20px;
+    line-height: 1.9;
+    color: #555;
+}
+
+.scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #777;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.scroll::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, #c5a46d, transparent);
+    margin: 12px auto 0;
+}
+
+.section {
+    max-width: 1200px;
+    margin: 0 auto 120px;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    margin-bottom: 20px;
+}
+
+.section-title p {
+    color: #666;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(16px);
+    border-radius: 24px;
+    padding: 35px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+}
+
+.card:hover {
+    transform: translateY(-14px);
+    box-shadow: 0 30px 70px rgba(0,0,0,0.14);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to right, transparent, #c5a46d, transparent);
+}
+
+.card-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: rgba(197,164,109,0.35);
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.card p {
+    line-height: 1.9;
+    color: #555;
+}
+
+.split-section {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-top: 100px;
+}
+
+.large-card {
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(18px);
+    padding: 50px;
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+}
+
+.large-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    margin-bottom: 25px;
+}
+
+.large-card p {
+    line-height: 2;
+    color: #555;
+    margin-bottom: 18px;
+}
+
+.quote-box {
+    padding: 50px;
+    border-radius: 28px;
+    background: linear-gradient(145deg, rgba(197,164,109,0.18), rgba(255,255,255,0.45));
+    backdrop-filter: blur(18px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.quote-box::before {
+    content: '“';
+    position: absolute;
+    top: -30px;
+    left: 30px;
+    font-size: 140px;
+    color: rgba(197,164,109,0.18);
+    font-family: 'Playfair Display', serif;
+}
+
+.quote-box p {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    line-height: 1.6;
+    font-style: italic;
+    position: relative;
+    z-index: 2;
+}
+
+.quote-box span {
+    display: block;
+    margin-top: 25px;
+    color: #7a6240;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .split-section {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="nav-glow"></div>
+
+<nav>
+<a href="index.html">Главная</a>
+<a href="authors.html">Писатели</a>
+<a href="works.html">Произведения</a>
+<a href="arts.html">Идеи и смыслы</a>
+<a href="quotes.html">Цитаты</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-tag" data-aos="fade-down">литература • искусство • культура</div>
+
+        <h1 data-aos="fade-up">
+            Литература как
+            <span>искусство</span>
+        </h1>
+
+        <p class="hero-text" data-aos="fade-up" data-aos-delay="200">
+            Литература — это не только книги и тексты. Это пространство идей, эмоций, памяти и внутреннего опыта. Она соединяет человека с искусством, историей и культурой, превращая слова в живые образы, которые продолжают влиять на общество спустя столетия.
+        </p>
+    </div>
+
+
+</section>
+
+<section class="section">
+    <div class="section-title" data-aos="fade-up">
+        <h2>Почему литература связана с искусством</h2>
+        <p>
+            Великие произведения вдохновляют театр, музыку, живопись, кинематограф и даже архитектуру визуального повествования.
+        </p>
+    </div>
+
+    <div class="grid">
+        <div class="card" data-aos="fade-up">
+            <div class="card-number">01</div>
+            <h3>Живопись</h3>
+            <p>
+                Художники обращаются к литературным сюжетам, чтобы передать характеры героев, атмосферу эпохи и символику произведений.
+            </p>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-number">02</div>
+            <h3>Театр</h3>
+            <p>
+                Многие романы и пьесы становятся театральными постановками, где литературный текст приобретает новое сценическое звучание.
+            </p>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-number">03</div>
+            <h3>Кино</h3>
+            <p>
+                Экранизации позволяют по-новому взглянуть на классические произведения и делают их ближе современному зрителю.
+            </p>
+        </div>
+    </div>
+
+    <div class="split-section">
+        <div class="large-card" data-aos="fade-right">
+            <h2>Почему литература важна сегодня</h2>
+            <p>
+                В современном мире литература помогает человеку сохранять способность размышлять, анализировать и чувствовать. Она развивает воображение, эмпатию и критическое мышление.
+            </p>
+            <p>
+                Через книги люди учатся понимать чужую точку зрения, видеть сложность морального выбора и осознавать ценность человеческого опыта.
+            </p>
+            <p>
+                Даже в эпоху технологий литература остаётся одним из самых сильных способов понять себя и окружающий мир.
+            </p>
+        </div>
+
+        <div class="quote-box" data-aos="fade-left">
+            <p>
+                Литература начинается там, где слово перестаёт быть просто информацией и становится искусством.
+            </p>
+            <span>— современный взгляд на культуру</span>
+        </div>
+    </div>
+</section>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({
+    duration: 1400,
+    easing: 'ease-out-cubic',
+    once: true
+});
+</script>
+
+</body>
+</html>

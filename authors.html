@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Писатели</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Inter&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    color: #1e1e1e;
+}
+
+/* ФОН (другой, но в том же стиле) */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.pinimg.com/originals/a0/24/69/a0246953ee20f960c3db9704f781b9ad.png') center/cover no-repeat;
+    opacity: 0.3;
+    filter: contrast(1.2) brightness(0.9);
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0,0,0,0) 0%,
+        rgba(0,0,0,0.4) 100%
+    );
+    z-index: -1;
+}
+
+/* NAV */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    padding: 20px;
+    background: rgba(255,255,255,0.9);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+nav a {
+    text-decoration: none;
+    color: #222;
+    position: relative;
+}
+
+/* hover */
+nav a::after {
+    content: "";
+    width: 0;
+    height: 2px;
+    background: #c5a46d;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 40px 20px 40px;
+}
+
+h1 {
+    font-family: 'Playfair Display';
+    font-size: 64px;
+}
+
+/* линия под заголовком */
+h1::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 2px;
+    background: #c5a46d;
+    margin: 20px auto;
+}
+
+/* КОНТЕЙНЕР */
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* КАРТОЧКА */
+.card {
+    display: flex;
+    gap: 40px;
+    margin: 10px 20px;
+    align-items: flex-start;
+    position: relative;
+}
+
+/* разделитель */
+.card::after {
+    content: "";
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: #c5a46d;
+    opacity: 0.4;
+}
+
+.card img {
+    width: 260px;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* текст */
+.card-text {
+    max-width: 600px;
+    line-height: 1.8;
+}
+
+h2 {
+    font-family: 'Playfair Display';
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+/* дата */
+.info {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* произведения */
+.works {
+    color: #c5a46d;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* адаптив */
+@media (max-width: 800px) {
+    .card {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+    .divider {
+    width: 100%;
+    height: 1px;
+    margin: 70px 0;
+    position: relative;
+    overflow: hidden;
+
+    /* премиальная золотая линия */
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(197, 164, 109, 0.15),
+        rgba(197, 164, 109, 0.9),
+        rgba(197, 164, 109, 0.15),
+        transparent
+    );
+
+    transform: scaleX(0);
+    transform-origin: center;
+    opacity: 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="index.html">Главная</a>
+<a href="authors.html">Писатели</a>
+<a href="works.html">Произведения</a>
+<a href="arts.html">Идеи и смыслы</a>
+<a href="quotes.html">Цитаты</a>
+</nav>
+
+<header>
+<h1>Русские писатели</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Kiprensky_Pushkin.jpg/960px-Kiprensky_Pushkin.jpg">
+<div class="card-text">
+<h2>Александр Сергеевич Пушкин</h2>
+<div class="info">1799–1837 • Россия</div>
+<div class="works">«Евгений Онегин», «Капитанская дочка»</div>
+<p>
+Пушкин считается основателем современного русского литературного языка. Он закрепил норму художественной речи, соединив разговорный и книжный стили в единую систему выразительности. Его поэзия и проза задали модель «универсального автора», способного работать во всех жанрах. Он оказал сильное влияние на развитие европейского романтизма и реализма в России. Через него сформировалась традиция психологической точности в литературе. В искусстве его сюжеты многократно адаптировались в опере, театре и живописи, став культурными архетипами.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Vasily_Perov_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%A4.%D0%9C.%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg/960px-Vasily_Perov_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%A4.%D0%9C.%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg">
+<div class="card-text">
+<h2>Фёдор Михайлович Достоевский</h2>
+<div class="info">1821–1881 • Россия</div>
+<div class="works">«Преступление и наказание», «Идиот»</div>
+<p>
+Достоевский радикально повлиял на мировую психологическую прозу и философский роман. Он ввёл глубокий анализ внутреннего конфликта личности, морали и веры. Его идеи экзистенциального выбора повлияли на развитие экзистенциализма в философии и литературе XX века. Он расширил возможности романа как формы исследования человеческой психики. Его произведения стали основой для множества театральных постановок и киноадаптаций. Влияние Достоевского особенно заметно в модернистской литературе Европы и Америки.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/N.Gogol_by_F.Moller_%281840%2C_Tretyakov_gallery%29.jpg/500px-N.Gogol_by_F.Moller_%281840%2C_Tretyakov_gallery%29.jpg">
+<div class="card-text">
+<h2>Николай Васильевич Гоголь</h2>
+<div class="info">1809–1852 • Россия</div>
+<div class="works">«Мёртвые души», «Ревизор»</div>
+<p>
+Гоголь стал ключевой фигурой в формировании сатирического направления русской литературы. Он создал модель социального гротеска, где реальность соединяется с абсурдом. Его стиль повлиял на развитие критического реализма и комедии положений. Он заложил основу для изображения «маленького человека» в литературе. Его произведения оказали влияние на театр, особенно на комедийную традицию и постановочную сатиру. Также его эстетика гротеска повлияла на визуальное искусство и кинематограф.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/94/L.N.Tolstoy_Prokudin-Gorsky_%28cropped%29.jpg">
+<div class="card-text">
+<h2>Лев Николаевич Толстой</h2>
+<div class="info">1828–1910 • Россия</div>
+<div class="works">«Война и мир», «Анна Каренина»</div>
+<p>
+Толстой оказал огромное влияние на мировую литературу как мастер эпического реализма. Он развил идею художественного анализа истории через судьбы отдельных людей. Его нравственно-философские идеи повлияли на общественную мысль, религию и политическую философию. Он радикально изменил представление о романе как форме «жизненного исследования». Его произведения стали основой для многочисленных экранизаций и театральных адаптаций по всему миру. Толстой также повлиял на движение ненасильственного сопротивления через свои идеи.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/b/bc/%D0%90._%D0%9F._%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%2C_%D0%AF%D0%BB%D1%82%D0%B0.jpg">
+<div class="card-text">
+<h2>Антон Павлович Чехов</h2>
+<div class="info">1860–1904 • Россия</div>
+<div class="works">«Вишнёвый сад», «Чайка»</div>
+<p>
+Чехов преобразовал драматургию, отказавшись от традиционного сюжета с яркой кульминацией. Он ввёл «подтекст» как ключевой элемент психологического действия. Его пьесы стали основой современной театральной школы XX века. Он оказал влияние на минимализм и реалистическую прозу в литературе. Его подход к повседневной жизни как к объекту искусства изменил литературную оптику. Влияние Чехова особенно сильно в современном театре и кино, где важны атмосфера и внутренняя динамика.
+</p>
+</div>
+</div>
+
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init();</script>
+
+</body>
+</html>
